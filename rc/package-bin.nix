@@ -4,7 +4,7 @@
   rc-crossposter-static,
 }:
 stdenvNoCC.mkDerivation {
-  pname = "rc-crossposter-bin";
+  pname = "rc-crossposter";
   version = "0.1.1";
 
   buildInputs = [

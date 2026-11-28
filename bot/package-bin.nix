@@ -3,7 +3,7 @@
   python3-bot-crossposter-env,
 }:
 stdenvNoCC.mkDerivation {
-  pname = "bot-crossposter-bin";
+  pname = "bot-crossposter";
   version = "0.1.1";
 
   buildInputs = [

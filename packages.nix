@@ -42,7 +42,7 @@ let
     map (
       package:
       let
-        name = "${package.pname}-container";
+        name = "${package.pname}";
       in
       {
         inherit name;
@@ -56,4 +56,4 @@ let
     ) export-packages
   );
 in
-packages // containers
+packages // { inherit containers; }

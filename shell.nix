@@ -7,6 +7,8 @@ pkgs.mkShell {
     [
       awscli2
       corepack
+      just
+      jq
       nodejs
       (python314.withPackages (
         ps: with ps; [
