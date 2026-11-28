@@ -7,6 +7,8 @@ let
     final: prev: {
       python3 = prev.python3.override {
         packageOverrides = final: prev: {
+          discordpy = prev.discordpy.override { withVoice = false; };
+
           bot-crossposter-lib = final.callPackage ./bot/package-lib.nix { };
           crossposter-lib = final.callPackage ./poster/package.nix { };
           rc-crossposter-lib = final.callPackage ./rc/package-lib.nix { };
