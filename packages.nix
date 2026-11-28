@@ -26,10 +26,34 @@ let
     }
   );
 
-in
-{
-  inherit (pkgs')
+  export-packages = with pkgs'; [
     bot-crossposter
     rc-crossposter
-    ;
-}
+  ];
+
+  packages = builtins.listToAttrs (
+    map (package: {
+      name = package.pname;
+      value = package;
+    }) export-packages
+  );
+
+  containers = builtins.listToAttrs (
+    map (
+      package:
+      let
+        name = "${package.pname}-container";
+      in
+      {
+        inherit name;
+        value = pkgs'.dockerTools.buildImage {
+          inherit name;
+          config = {
+            Cmd = [ "${package}/bin/${package.meta.mainProgram}" ];
+          };
+        };
+      }
+    ) export-packages
+  );
+in
+packages // containers

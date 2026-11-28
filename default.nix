@@ -1,24 +1,24 @@
 {
   pkgs ? import <nixpkgs> { },
+  pkgsCross ? system: import <nixpkgs> { inherit system; },
 }:
 let
   packages = import ./packages.nix { inherit pkgs; };
-  containerArchs = [
-    "gnu64"
-    "aarch64-multiplatform"
+  crossSystems = [
+    "aarch64-linux"
+    "x86_64-linux"
   ];
   crossPackages = builtins.listToAttrs (
     map (
-      arch:
+      system:
       let
-        pkgsCross = pkgs.pkgsCross.${arch};
-        packages = import ./packages.nix { pkgs = pkgsCross; };
+        packages = import ./packages.nix { pkgs = pkgsCross system; };
       in
       {
-        name = arch;
+        name = system;
         value = packages;
       }
-    ) containerArchs
+    ) crossSystems
   );
 in
 {
