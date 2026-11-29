@@ -50,6 +50,7 @@ let
           inherit name;
           config = {
             Cmd = [ "${package}/bin/${package.meta.mainProgram}" ];
+            Env = [ "SSL_CERT_FILE=${pkgs'.cacert}/etc/ssl/certs/ca-bundle.crt" ];
           };
         };
       }
