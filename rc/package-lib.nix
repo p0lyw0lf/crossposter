@@ -21,6 +21,7 @@
   # Runtime dependencies
   awscli2,
   bashNonInteractive,
+  gnused,
   gzip,
 }:
 let
@@ -58,6 +59,7 @@ buildPythonPackage {
   buildInputs = [
     awscli2
     bashNonInteractive
+    gnused
     gzip
   ];
 
@@ -66,6 +68,7 @@ buildPythonPackage {
       --replace-fail "aws" "${awscli2}/bin/aws"
 
     substituteInPlace $out/lib/python3*/site-packages/rc/folder_to_tsv.sh \
-      --replace-fail "zcat" "${gzip}/bin/zcat"
+      --replace-fail "zcat" "${gzip}/bin/zcat" \
+      --replace-fail "sed" "${gnused}/bin/sed"
   '';
 }

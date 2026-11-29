@@ -48,6 +48,11 @@ let
         inherit name;
         value = pkgs'.dockerTools.buildImage {
           inherit name;
+          copyToRoot = pkgs'.buildEnv {
+            name = "image-root";
+            pathsToLink = [ "/bin" ];
+            paths = [ pkgs'.bash ];
+          };
           config = {
             Cmd = [ "${package}/bin/${package.meta.mainProgram}" ];
             Env = [ "SSL_CERT_FILE=${pkgs'.cacert}/etc/ssl/certs/ca-bundle.crt" ];

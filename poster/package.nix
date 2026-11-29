@@ -19,11 +19,9 @@
   # Runtime dependencies
   awscli2,
   bashNonInteractive,
-  corepack,
   direnv,
   gitMinimal,
   nix,
-  nix-direnv,
   rclone,
   sops,
 }:
@@ -73,11 +71,9 @@ buildPythonPackage {
   buildInputs = [
     awscli2
     bashNonInteractive
-    corepack
     direnv
     gitMinimal
     nix
-    nix-direnv
     rclone
   ];
 
@@ -90,7 +86,6 @@ buildPythonPackage {
         --prefix PATH : ${
           lib.makeBinPath [
             awscli2
-            corepack
             direnv
             gitMinimal
             nix
