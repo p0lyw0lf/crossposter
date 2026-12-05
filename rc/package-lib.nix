@@ -21,6 +21,7 @@
   # Runtime dependencies
   awscli2,
   bashNonInteractive,
+  direnv,
   gnused,
   gzip,
 }:
@@ -66,6 +67,9 @@ buildPythonPackage {
   postInstall = ''
     substituteInPlace $out/lib/python3*/site-packages/rc/sync_logs.py \
       --replace-fail "aws" "${awscli2}/bin/aws"
+
+    substituteInPlace $out/lib/python3*/site-packages/rc/drafts.py \
+      --replace-fail "direnv" "${direnv}/bin/direnv"
 
     substituteInPlace $out/lib/python3*/site-packages/rc/folder_to_tsv.sh \
       --replace-fail "zcat" "${gzip}/bin/zcat" \
