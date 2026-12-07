@@ -36,7 +36,7 @@ website_dir = Path(os.environ.get("RC_WEBSITE_DIR", os.path.join(os.path.dirname
 website_drafts_dir = (website_dir / "drafts").resolve()
 website_dist_dir = website_drafts_dir / "dist"
 
-build_draft = impresources.files(__name__) / "build_draft.sh"
+mk_draft = impresources.files(__name__) / "mk_draft.sh"
 
 UNTITLED = "<Untitled>"
 
@@ -210,7 +210,7 @@ def run_driver(filename: str):
     """
     
     p = subprocess.run(
-        [str(build_draft), filename],
+        [str(mk_draft), filename],
         cwd=website_dir,
     )
     p.check_returncode()
