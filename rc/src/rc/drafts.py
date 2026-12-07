@@ -1,6 +1,7 @@
 from datetime import datetime
 from pathlib import Path
 import asyncio
+import importlib.resources as impresources
 import os
 import subprocess
 import urllib.parse
@@ -34,6 +35,8 @@ renderer = posting_target(config["outputs"]["drafts"], config, secrets)
 website_dir = Path(os.environ.get("RC_WEBSITE_DIR", os.path.join(os.path.dirname(os.path.realpath(__file__)), "website")))
 website_drafts_dir = (website_dir / "drafts").resolve()
 website_dist_dir = website_drafts_dir / "dist"
+
+build_draft = impresources.files(__name__) / "build_draft.sh"
 
 UNTITLED = "<Untitled>"
 
@@ -205,19 +208,9 @@ def run_driver(filename: str):
     REQUIRES: website_dir / "drafts" / "src" / filename exists and contains a valid post
     ENSURES: website_dir / "drafts" / "dist" / f"{filename}.html" exists. 
     """
-
+    
     p = subprocess.run(
-        [
-            "direnv", "exec", str(website_dir),
-            "driver",
-            "--cache", str(website_drafts_dir / ".driver"),
-            "run",
-            "--dist", str(website_dist_dir),
-            "--no-delete-missing",
-            "DRAFT.js",
-            "--",
-            filename,
-        ],
+        [str(build_draft), filename],
         cwd=website_dir,
     )
     p.check_returncode()
