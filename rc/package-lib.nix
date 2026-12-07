@@ -79,7 +79,7 @@ buildPythonPackage {
       --replace-fail "aws" "${awscli2}/bin/aws"
 
 
-    wrapProgram $out/lib/python3*/site-packages/rc/build_draft.sh \
+    wrapProgram $out/lib/python3*/site-packages/rc/mk_draft.sh \
       --prefix PATH : ${
         lib.makeBinPath [
           busybox
